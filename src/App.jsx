@@ -10,7 +10,8 @@ import FilePreview from "./components/FilePreview";
 
 import "./App.css";
 
-const socket = io("http://localhost:5000");
+// frontend/src/App.jsx
+const socket = io("https://real-time-chat-app-production-6d27.up.railway.app");
 
 function App() {
   const [message, setMessage] = useState("");
