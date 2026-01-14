@@ -10,7 +10,6 @@ import FilePreview from "./components/FilePreview";
 
 import "./App.css";
 
-// frontend/src/App.jsx
 const socket = io("https://real-time-chat-app-production-6d27.up.railway.app");
 
 function App() {
@@ -89,10 +88,13 @@ function App() {
       const formData = new FormData();
       formData.append("file", file);
 
-      const res = await fetch("http://localhost:5000/upload", {
-        method: "POST",
-        body: formData,
-      });
+      const res = await fetch(
+        "https://real-time-chat-app-production-6d27.up.railway.app/upload",
+        {
+          method: "POST",
+          body: formData,
+        }
+      );
 
       const data = await res.json();
       fileUrl = data.fileUrl;
